@@ -1834,5 +1834,15 @@ header.site{background:rgba(5,5,5,.92)!important;border-bottom:1px solid rgba(25
 <script>
 document.querySelectorAll('.game-tab').forEach(function(t){t.addEventListener('click',function(){document.querySelectorAll('.game-tab').forEach(function(x){x.classList.remove('active')});t.classList.add('active');var f=t.dataset.filter;document.querySelectorAll('.platform-card').forEach(function(c){c.style.display=(f==='all'||(c.dataset.cat||'').split(' ').indexOf(f)>-1)?'':'none'})})});
 </script>
-<script id="scroll-reveal-js">const io=new IntersectionObserver(e=>e.forEach(x=>{if(x.isIntersecting){x.target.classList.add('revealed');io.unobserve(x.target)}}),{threshold:.12});document.querySelectorAll('section,.card,.game-tile,.bonus-card').forEach(el=>io.observe(el));</script><style id="logo-fix-20261209">.game-logo::before{display:none!important}.game-logo{border-radius:50%!important;overflow:hidden!important}.game-logo img{width:100%!important;height:100%!important;object-fit:cover!important;border-radius:50%!important;display:block!important}</style></body>
+<script id="scroll-reveal-js">const io=new IntersectionObserver(e=>e.forEach(x=>{if(x.isIntersecting){x.target.classList.add('revealed');io.unobserve(x.target)}}),{threshold:.12});document.querySelectorAll('section,.card,.game-tile,.bonus-card').forEach(el=>io.observe(el));</script><style id="logo-fix-20261209">.game-logo::before{display:none!important}.game-logo{border-radius:50%!important;overflow:hidden!important}.game-logo img{width:100%!important;height:100%!important;object-fit:cover!important;border-radius:50%!important;display:block!important}</style><style id="game-logo-3d-20261209">
+.platform-card{perspective:700px}
+.game-logo{transform-style:preserve-3d;animation:logoFloat3d 3.2s ease-in-out infinite;will-change:transform}
+.platform-card:nth-child(2n) .game-logo{animation-delay:.4s}
+.platform-card:nth-child(3n) .game-logo{animation-delay:.8s}
+.platform-card:nth-child(4n) .game-logo{animation-delay:1.2s}
+@keyframes logoFloat3d{0%,100%{transform:translateY(0) rotateY(-10deg) rotateX(4deg)}50%{transform:translateY(-7px) rotateY(12deg) rotateX(-4deg) scale(1.05)}}
+.platform-card:hover .game-logo,.platform-card:focus-visible .game-logo{animation:logoSpin3d .8s ease}
+@keyframes logoSpin3d{0%{transform:rotateY(0) scale(1)}50%{transform:rotateY(180deg) scale(1.14)}100%{transform:rotateY(360deg) scale(1.06)}}
+@media(prefers-reduced-motion:reduce){.game-logo{animation:none!important}}
+</style></body>
 </html>
