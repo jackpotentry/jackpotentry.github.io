@@ -1834,5 +1834,5 @@ header.site{background:rgba(5,5,5,.92)!important;border-bottom:1px solid rgba(25
 <script>
 document.querySelectorAll('.game-tab').forEach(function(t){t.addEventListener('click',function(){document.querySelectorAll('.game-tab').forEach(function(x){x.classList.remove('active')});t.classList.add('active');var f=t.dataset.filter;document.querySelectorAll('.platform-card').forEach(function(c){c.style.display=(f==='all'||(c.dataset.cat||'').split(' ').indexOf(f)>-1)?'':'none'})})});
 </script>
-<script id="scroll-reveal-js">const io=new IntersectionObserver(e=>e.forEach(x=>{if(x.isIntersecting){x.target.classList.add('revealed');io.unobserve(x.target)}}),{threshold:.12});document.querySelectorAll('section,.card,.game-tile,.bonus-card').forEach(el=>io.observe(el));</script></body>
+<script id="scroll-reveal-js">const io=new IntersectionObserver(e=>e.forEach(x=>{if(x.isIntersecting){x.target.classList.add('revealed');io.unobserve(x.target)}}),{threshold:.12});document.querySelectorAll('section,.card,.game-tile,.bonus-card').forEach(el=>io.observe(el));</script><style id="logo-fix-20261209">.game-logo::before{display:none!important}.game-logo{border-radius:50%!important;overflow:hidden!important}.game-logo img{width:100%!important;height:100%!important;object-fit:cover!important;border-radius:50%!important;display:block!important}</style></body>
 </html>
