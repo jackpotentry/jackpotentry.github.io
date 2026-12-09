@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://jackpotentry.github.io/sitemap.xml
