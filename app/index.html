@@ -87,6 +87,21 @@ section{margin-top:40px}
 .socials{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
 .socials a{background:rgba(255,255,255,.04);border:1px solid var(--line);border-radius:16px;padding:14px 4px;text-align:center;color:#fff;text-decoration:none;font-size:12px;font-weight:600}
 .socials span{display:block;font-size:22px;margin-bottom:5px}
+
+.notif-card{background:linear-gradient(160deg,var(--panel2),var(--panel));border:1px solid rgba(245,197,66,.35);border-radius:24px;padding:20px}
+.notif-top{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.notif-btn{background:linear-gradient(90deg,var(--gold),var(--gold2));color:#141414;border:0;font-weight:800;padding:11px 16px;border-radius:999px;cursor:pointer;font-family:Poppins}
+.notif-btn.ghost{background:rgba(255,255,255,.06);color:#fff;border:1px solid var(--line)}
+.notif-status{color:var(--muted);font-size:12.5px;margin:10px 0}
+.notif-list{display:grid;gap:10px;margin-top:12px}
+.notif{display:flex;gap:12px;background:rgba(255,255,255,.04);border:1px solid var(--line);border-radius:16px;padding:13px 14px;text-align:left}
+.notif.unread{border-color:rgba(245,197,66,.65);background:rgba(245,197,66,.07)}
+.notif .pic{flex:0 0 42px;height:42px;border-radius:14px;display:grid;place-items:center;font-size:21px;background:rgba(255,255,255,.07)}
+.notif b{font-size:14px}.notif p{color:var(--muted);font-size:13px;line-height:1.5}
+.notif time{color:#8a8aa5;font-size:11.5px;white-space:nowrap}
+.notif .plat{color:var(--gold);font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.05em}
+.bell{position:relative;text-decoration:none;font-size:21px;margin-left:10px}
+.badge-n{position:absolute;top:-7px;right:-10px;background:var(--pink);color:#fff;font-size:10px;font-weight:900;min-width:18px;height:18px;border-radius:999px;display:grid;place-items:center;padding:0 4px}
 footer{margin-top:44px;text-align:center;color:#8a8aa5;font-size:12px;line-height:1.8;border-top:1px solid var(--line);padding-top:22px}
 footer .age{display:inline-grid;place-items:center;width:44px;height:44px;border:2px solid var(--pink);border-radius:50%;color:#fff;font-weight:900;margin-bottom:10px}
 nav.bottom{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:min(560px,100%);z-index:50;display:flex;justify-content:space-around;padding:10px 8px calc(10px + env(safe-area-inset-bottom));background:rgba(10,10,28,.92);backdrop-filter:blur(16px);border-top:1px solid var(--line)}
@@ -112,7 +127,7 @@ nav.bottom a.main{color:#141414;background:linear-gradient(135deg,var(--gold),va
 
 <header><div class="hbar">
 <a class="brand" href="#"><span class="mark">777</span>Jackpot<span>Entry</span>&nbsp;USA</a>
-<a class="hcta" href="https://t.me/JackpotEntryUSA">Chat with Mia</a>
+<span><a class="hcta" href="https://t.me/JackpotEntryUSA">Chat with Mia</a><a class="bell" href="#notifications" aria-label="Notifications">🔔<span class="badge-n" id="bellBadge" hidden>0</span></a></span>
 </div></header>
 
 <div class="wrap">
@@ -144,6 +159,19 @@ nav.bottom a.main{color:#141414;background:linear-gradient(135deg,var(--gold),va
 <section class="reveal" id="games-sec">
 <div class="sec-head"><div><h2>18 Premium <span>Games</span></h2><p>Tap any game to start with Mia.</p></div></div>
 <div class="games" id="games"></div>
+</section>
+
+
+<section class="reveal" id="notifications">
+<div class="sec-head"><div><h2>Message <span>Notifications</span></h2><p>Who messaged, on which platform, and when — all in one inbox.</p></div></div>
+<div class="notif-card">
+<div class="notif-top"><b>🔔 Live Inbox</b><span>
+<button class="notif-btn" id="enablePush">Enable Notifications</button>
+<button class="notif-btn ghost" id="markRead">Mark all read</button></span></div>
+<p class="notif-status" id="pushStatus">Tap Enable Notifications to allow alerts on this device. New messages appear here automatically.</p>
+<div class="notif-list" id="notifList"><p class="notif-status">Loading notifications…</p></div>
+<p class="notif-status">Telegram alerts are instant. Facebook, Instagram, TikTok, Reddit, Discord &amp; Kick are checked regularly by Mia's system and added here — those platforms don't send messages directly to this app.</p>
+</div>
 </section>
 
 <section class="reveal" id="live">
@@ -184,7 +212,7 @@ nav.bottom a.main{color:#141414;background:linear-gradient(135deg,var(--gold),va
 <a href="https://kick.com/MiaDanes"><span>▶️</span>Kick</a>
 <a href="https://www.reddit.com/user/JackpotEntryUSA"><span>💬</span>Reddit</a>
 <a href="https://jackpotentry.github.io/"><span>🌐</span>Website</a>
-<a href="https://t.me/+AlsKrf6jy50yZjE1"><span>📣</span>Channel</a>
+<a href="#notifications"><span>🔔</span>Alerts</a>
 </div>
 </section>
 
@@ -200,7 +228,7 @@ nav.bottom a.main{color:#141414;background:linear-gradient(135deg,var(--gold),va
 <a href="#games-sec"><span>🎰</span>Games</a>
 <a class="main" href="https://t.me/JackpotEntryUSA"><span>💬</span>Mia</a>
 <a href="#live"><span>🔴</span>Live</a>
-<a href="https://t.me/+AlsKrf6jy50yZjE1"><span>📣</span>Channel</a>
+<a href="#notifications"><span>🔔</span>Alerts</a>
 </nav>
 
 <script>
@@ -213,6 +241,33 @@ document.getElementById('gateYes').onclick=e=>{e.preventDefault();try{sessionSto
 try{if(sessionStorage.getItem('je21'))document.getElementById('gate').remove()}catch(_){}
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)e.target.classList.add('in')}),{threshold:.12});
 document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+
+// ---- Notifications / Inbox ----
+const PLAT={telegram:'✈️',facebook:'📘',instagram:'📸',tiktok:'🎵',reddit:'💬',discord:'🎮',kick:'▶️',messenger:'💬',whatsapp:'🟢',system:'🎰'};
+let lastNotifIds=new Set(JSON.parse(localStorage.getItem('jeNotifSeen')||'[]'));
+let readIds=new Set(JSON.parse(localStorage.getItem('jeNotifRead')||'[]'));
+let currentNotifs=[];
+function ago(t){const s=(Date.now()-new Date(t))/1e3;if(s<60)return'just now';if(s<3600)return Math.floor(s/60)+'m ago';if(s<86400)return Math.floor(s/3600)+'h ago';return Math.floor(s/86400)+'d ago'}
+function esc(x){return String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+async function showLocalNotif(n){try{if(Notification.permission!=='granted')return;const reg=await navigator.serviceWorker.ready;reg.showNotification('💬 '+n.platform+': '+n.from,{body:n.preview||'New message',icon:'icon.svg',tag:n.id,data:{url:n.url||'#notifications'}})}catch(_){}}
+async function loadNotifs(first){
+ try{const r=await fetch('notifications.json?t='+Date.now(),{cache:'no-store'});const d=await r.json();
+ currentNotifs=(d.notifications||[]).slice().sort((a,b)=>new Date(b.time)-new Date(a.time));
+ const list=document.getElementById('notifList');
+ list.innerHTML=currentNotifs.length?currentNotifs.map(n=>`<div class="notif ${readIds.has(n.id)?'':'unread'}"><div class="pic">${PLAT[(n.platform||'').toLowerCase()]||'🔔'}</div><div style="flex:1"><span class="plat">${esc(n.platform)}</span><br><b>${esc(n.from)}</b><p>${esc(n.preview)}</p></div><time>${ago(n.time)}<br>${new Date(n.time).toLocaleString([],{month:'short',day:'numeric',hour:'numeric',minute:'2-digit'})}</time></div>`).join(''):'<p class="notif-status">No notifications yet. New messages will appear here.</p>';
+ const unread=currentNotifs.filter(n=>!readIds.has(n.id)).length;
+ const badge=document.getElementById('bellBadge');badge.hidden=!unread;badge.textContent=unread;
+ if(!first){for(const n of currentNotifs)if(!lastNotifIds.has(n.id))showLocalNotif(n)}
+ lastNotifIds=new Set(currentNotifs.map(n=>n.id));localStorage.setItem('jeNotifSeen',JSON.stringify([...lastNotifIds]));
+ }catch(e){document.getElementById('notifList').innerHTML='<p class="notif-status">Notifications feed is being set up — check back soon.</p>'}
+}
+function pushStatus(){const el=document.getElementById('pushStatus');if(!('Notification' in window)){el.textContent='This browser does not support notifications. Open the app in Chrome (Android) or add it to your Home Screen (iPhone).';return}
+ el.textContent=Notification.permission==='granted'?'✅ Notifications ON for this device. New message alerts will pop up here.':Notification.permission==='denied'?'⚠️ Notifications are blocked in browser settings — allow them for this site to get alerts.':'Tap Enable Notifications to allow alerts on this device.'}
+document.getElementById('enablePush').onclick=async()=>{if(!('Notification' in window)){pushStatus();return}await Notification.requestPermission();pushStatus();
+ if(Notification.permission==='granted')showLocalNotif({id:'welcome-'+Date.now(),platform:'JackpotEntry USA',from:'Mia',preview:'Notifications are ON ✅ New player messages will alert you here.'})};
+document.getElementById('markRead').onclick=()=>{currentNotifs.forEach(n=>readIds.add(n.id));localStorage.setItem('jeNotifRead',JSON.stringify([...readIds]));loadNotifs(true)};
+pushStatus();loadNotifs(true);setInterval(()=>loadNotifs(false),30000);
+
 if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
 </script>
 </body>

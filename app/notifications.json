@@ -1,0 +1,8 @@
+{
+  "updated": "2026-12-09T11:00:00Z",
+  "note": "Public feed: system/demo entries only. Real player names/messages are kept in the private local feed (notifications-private.json, never published) for privacy.",
+  "notifications": [
+    {"id": "sys-welcome", "platform": "System", "from": "JackpotEntry USA", "preview": "Notification inbox is live. New player messages from Telegram, Facebook, Instagram, TikTok, Reddit, Discord and Kick will appear here.", "time": "2026-12-09T11:00:00Z", "url": "#notifications"},
+    {"id": "sys-telegram", "platform": "Telegram", "from": "Mia", "preview": "Telegram messages alert instantly. Other platforms are checked regularly and added to this inbox.", "time": "2026-12-09T10:59:00Z", "url": "https://t.me/JackpotEntryUSA"}
+  ]
+}
