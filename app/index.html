@@ -1,0 +1,31 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>JackpotEntry USA 🎰</title><meta name="theme-color" content="#0b0b1a"><link rel="manifest" href="manifest.json"><style>
+*{box-sizing:border-box;margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif}body{background:#0b0b1a;color:#fff;max-width:480px;margin:auto;padding:16px 16px 90px}
+.hero{text-align:center;padding:28px 10px;background:radial-gradient(circle at 50% 0,#3a2a00,#14142b 70%);border:1px solid #f5c54255;border-radius:24px}
+.logo{font-size:64px;filter:drop-shadow(0 0 18px gold)}h1{font-size:28px}h1 span{color:#f5c542}.sub{color:#cfcfe6;margin-top:6px}
+.btn{display:block;text-align:center;padding:15px;border-radius:14px;margin:12px 0;font-weight:800;text-decoration:none}
+.gold{background:linear-gradient(90deg,#f5c542,#ff8a00);color:#111}.tg{background:#229ed9;color:#fff}.ghost{border:1px solid #ffffff33;color:#fff}
+h2{margin:24px 0 10px;font-size:19px}.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.game{background:#171730;border:1px solid #ffffff1a;border-radius:16px;padding:16px;text-align:center;font-weight:700}
+.game small{display:block;color:#f5c542;margin-top:4px}.live{background:#1a0f1f;border:1px solid #ff2d7855;border-radius:18px;padding:18px;text-align:center}
+.dot{display:inline-block;width:10px;height:10px;border-radius:50%;background:#ff2d78;box-shadow:0 0 10px #ff2d78}
+nav{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:min(480px,100%);background:#111126ee;display:flex;justify-content:space-around;padding:12px;border-top:1px solid #ffffff22}
+nav a{color:#fff;text-decoration:none;font-size:12px;text-align:center}
+#gate{position:fixed;inset:0;background:#0b0b1af5;display:flex;align-items:center;justify-content:center;z-index:9;padding:20px}
+.card{background:#171730;border:1px solid #f5c54266;border-radius:22px;padding:26px;text-align:center;max-width:380px}
+footer{color:#8a8aa5;font-size:12px;text-align:center;margin-top:26px;line-height:1.6}
+</style></head><body>
+<div id="gate"><div class="card"><div class="logo">🎰</div><h2>JackpotEntry USA</h2><p>21+ only. Are you 21 or older and in the USA?</p><a class="btn gold" href="#" onclick="document.getElementById('gate').remove();return false">Yes, I'm 21+</a><a class="btn ghost" href="https://jackpotentry.github.io/">No, exit</a></div></div>
+<section class="hero"><div class="logo">7️⃣7️⃣7️⃣</div><h1>Jackpot<span>Entry</span> USA</h1><p class="sub">$3 freeplay • 300% signup bonus • 18 games<br>Chat with Mia, play responsibly. 21+</p>
+<a class="btn gold" href="https://t.me/JackpotEntryUSA">💬 Chat with Mia on Telegram</a>
+<a class="btn tg" href="https://t.me/+AlsKrf6jy50yZjE1">📣 Join Telegram Channel</a>
+<a class="btn ghost" href="https://jackpotentry.github.io/">🌐 Visit Website</a></section>
+<h2>🔴 Live</h2><div class="live"><span class="dot"></span> <b>Live sessions coming here</b><p class="sub">Watch, chat and connect with players. Live schedule posted in Telegram channel.</p><a class="btn gold" href="https://t.me/+AlsKrf6jy50yZjE1">Get Live Alerts</a></div>
+<h2>🎮 18 Games</h2><div class="grid" id="games"></div>
+<h2>❓ Help</h2><p class="sub">Questions? Message Mia on Telegram or visit our website. Freeplay once, then deposit to play. Cash App / Chime / Bitcoin.</p>
+<footer>© 2026 JackpotEntry USA • 21+ only • Play responsibly<br>Not available in restricted states. Ask Mia to confirm eligibility.</footer>
+<nav><a href="#">🏠<br>Home</a><a href="#games">🎮<br>Games</a><a href="https://t.me/JackpotEntryUSA">💬<br>Mia</a><a href="https://t.me/+AlsKrf6jy50yZjE1">📣<br>Channel</a></nav>
+<script>
+const games=[["Falcon","HOT"],["Juwa","HOT"],["Juwa 2.0","HOT"],["GameVault","HOT"],["Vegas Sweeps","HOT"],["Dragon Fury","NEW"],["Estar","NEW"],["Blue Dragon",""],["Cash Frenzy",""],["Cash Machine",""],["FireKirin",""],["GameRoom",""],["Mafia",""],["MilkyWay",""],["Noble",""],["Orion Stars",""],["Panda Master",""],["River Sweeps",""]];
+document.getElementById('games').innerHTML=games.map(g=>`<a class="game" style="color:#fff;text-decoration:none" href="https://t.me/JackpotEntryUSA">${g[0]}<small>${g[1]||'Play via Mia'}</small></a>`).join('');
+if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
+</script></body></html>
